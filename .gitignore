@@ -4,14 +4,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Metadatos del sistema / Windows WSL
+# Metadatos del sistema
 *:Zone.Identifier
 .DS_Store
 Thumbs.db
-
-# Guías personales de exposición (solo uso local)
-GUIA_SUSTENTACION.md
-GUION_EXPOSICION.md
-
-# Taller aparte de Regresión Lineal (solo uso local)
-TALLEREGRSIONLINEAL/
