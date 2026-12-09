@@ -1,0 +1,14 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Metadatos del sistema / Windows WSL
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# Guías personales de exposición (solo uso local)
+GUIA_SUSTENTACION.md
+GUION_EXPOSICION.md
