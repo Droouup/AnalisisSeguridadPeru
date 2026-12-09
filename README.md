@@ -1,6 +1,6 @@
 # 🛡️ Seguridad en el Perú — Sistema de Inteligencia de Datos Integrado
 
-Observatorio académico interactivo diseñado para el **Proyecto Final de Análisis de Datos**. Combina **Datos Abiertos oficiales del Estado Peruano** (MININTER / PNP / INEI) con **Web Scraping ético** (`robots.txt` + BeautifulSoup), consolidados en un **repositorio híbrido SQLite**, un **modelo analítico y predictivo** (`scikit-learn`) y un **dashboard ejecutivo en Streamlit**.
+Observatorio interactivo de análisis de datos sobre seguridad ciudadana en el Perú. Combina **Datos Abiertos oficiales del Estado Peruano** (MININTER / PNP / INEI) con **Web Scraping ético** (`robots.txt` + BeautifulSoup), consolidados en un **repositorio híbrido SQLite**, un **modelo analítico y predictivo** (`scikit-learn`) y un **dashboard ejecutivo en Streamlit**.
 
 ---
 
@@ -26,19 +26,20 @@ analisisdeDatos/
 
 ---
 
-## 2. Componentes del Proyecto (Criterios de Evaluación)
+## 2. Componentes del Proyecto
 
 ### A. Datos Abiertos Oficiales (CSV + Diccionario de Códigos)
 - **Fuente:** *Indicadores para Planes de Acción de Seguridad Ciudadana — Octubre 2026* (MININTER / Observatorio Nacional de Seguridad Ciudadana).
-- **Volumen:** **156 253 registros** (años 2009–2026) en 4 niveles territoriales (`0`: Nacional, `1`: Regional — 26 regiones, `2`: Provincial — 196 provincias, `3`: Distrital — 1 891 distritos).
+- **Volumen:** **155 663 registros limpios** (años 2009–2026, sin duplicados) en 4 niveles territoriales (`0`: Nacional, `1`: Regional — 26 regiones, `2`: Provincial — 196 provincias, `3`: Distrital — 1 891 distritos).
 - **Decodificación automática:** Todos los códigos numéricos (`1`–`9` SIDPOL, `10`–`16` ENAPRES, `20`–`22` ENDES, `30`–`31` CEIC/Feminicidio, `40`–`80` factores de riesgo social, `101`–`113` RENAMU/SIPCOP-M, `201`–`210` SIUP) y códigos `UBIGEO_DASH` son traducidos a nombres legibles y tasas por cada 100 000 habitantes.
 
 ### B. Web Scraping Ético (`src/scraper.py`)
-- Verifica explícitamente **`robots.txt`** (`urllib.robotparser`) antes de consultar cada dominio, usa un `User-Agent` académico identificable y aplica pausas respetuosas (*rate limiting*).
+- Verifica explícitamente **`robots.txt`** (`urllib.robotparser`) antes de consultar cada dominio, usa un `User-Agent` identificable y aplica pausas respetuosas (*rate limiting*).
 - Registra una **bitácora auditable** en SQLite (`scraping_audit_log`) visible en la pestaña **Fuentes de datos**.
 - **Datos extraídos:**
   1. **Contexto territorial HTML** (*Wikipedia ES — Departamentos del Perú*): capital, superficie (km²) y densidad poblacional por departamento.
-  2. **Noticias recientes no estructuradas** (*MININTER / Agencia Andina*): titulares clasificados automáticamente por **región** y **tipo de delito**.
+  2. **Indicadores socioeconómicos HTML** (*Wikipedia ES — IDH e Ingreso per cápita*): IDH e ingreso familiar per cápita (S/) por departamento.
+  3. **Noticias recientes no estructuradas** (*MININTER — gob.pe*): titulares clasificados automáticamente por **región** y **tipo de delito**.
 
 ### C. Repositorio Híbrido e Integración por Llave Común (`data/seguridad_peru.db`)
 Las fuentes se integran en SQLite mediante la llave común **`dept_key`** (departamento normalizado) a través de la vista SQL `vw_seguridad_integrada`:
@@ -65,10 +66,3 @@ streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
 Luego abre tu navegador en **http://127.0.0.1:8501**.
-
----
-
-## 4. Guía rápida para exponer en equipo (3 estudiantes)
-- **Estudiante 1 (Extracción, Diccionario y ETL):** Explica el CSV oficial (156k filas), cómo se tradujeron los códigos policiales y UBIGEOs, y muestra en vivo la pestaña **Fuentes de datos** (arquitectura SQLite, llave común `dept_key` y auditoría `robots.txt`).
-- **Estudiante 2 (Análisis Exploratorio y Territorial):** Presenta las pestañas **Resumen** y **Tipos de delito** (concentración en Lima Metropolitana, dominio de delitos patrimoniales y violencia familiar Ley 30364, y diferencia entre volumen bruto vs. tasa por 100 000 habitantes).
-- **Estudiante 3 (Modelado, Tendencias y Conclusiones):** Presenta **Regiones** (Índice Compuesto de Riesgo + Clústeres K-Means integrados con densidad scrapeada) y **Tendencias** (explosión de extorsión y delitos informáticos, pronóstico 2026–2027 y brecha de "cifra negra" ENAPRES vs. SIDPOL).
